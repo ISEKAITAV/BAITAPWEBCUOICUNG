@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài T4 — Chuyển đổi Dark Mode</title>
+  <link rel="stylesheet" href="common.css" />
+  <style>
+    body.dark {
+      --bg: #0b1120;
+      --surface: #1e293b;
+      --surface-alt: #0f172a;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --primary: #14b8a6;
+      --primary-hover: #2dd4bf;
+    }
+
+    .theme-preview {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.25rem;
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+      background-color: var(--surface-alt);
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background-color: #fef3c7;
+      color: #92400e;
+    }
+
+    body.dark .status-chip {
+      background-color: #312e81;
+      color: #e0e7ff;
+    }
+  </style>
+</head>
+<body>
+  <div class="ex-shell">
+    <div class="ex-topbar">
+      <a class="back-link" href="../bt39.html">&larr; Về trang chủ BT39</a>
+      <span class="student-pill">Trần Anh Vũ · 231A290117</span>
+    </div>
+
+    <main class="ex-card">
+      <span class="ex-badge">Trung bình · Bài T4</span>
+      <h1>Chuyển đổi Dark Mode</h1>
+      <p class="ex-desc">
+        Sử dụng <code>document.body.classList.toggle("dark")</code> để thêm hoặc xóa lớp <code>dark</code> trên thẻ <code>&lt;body&gt;</code>, chuyển đổi giữa giao diện sáng và tối.
+      </p>
+
+      <div class="theme-preview">
+        <div>
+          <div>Trạng thái hiện tại:</div>
+          <span id="mode-status" class="status-chip">Chế độ Sáng (Light Mode)</span>
+        </div>
+        <button id="toggle-btn" class="btn" type="button" onclick="toggleDarkMode()">
+          Chuyển sang Dark Mode
+        </button>
+      </div>
+
+      <div class="result-box">
+        <strong>Class đang gắn trên &lt;body&gt;:</strong>
+        <code id="body-classes">(không có)</code>
+      </div>
+
+      <div class="ex-footer-nav">
+        <span></span>
+        <a class="back-link" href="t5.html">Bài tiếp theo: T5 &rarr;</a>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function toggleDarkMode() {
+      const isDark = document.body.classList.toggle("dark");
+      const statusEl = document.getElementById("mode-status");
+      const btnEl = document.getElementById("toggle-btn");
+      const classesEl = document.getElementById("body-classes");
+
+      if (isDark) {
+        statusEl.textContent = "Chế độ Tối (Dark Mode)";
+        btnEl.textContent = "Chuyển sang Light Mode";
+      } else {
+        statusEl.textContent = "Chế độ Sáng (Light Mode)";
+        btnEl.textContent = "Chuyển sang Dark Mode";
+      }
+
+      classesEl.textContent = document.body.className || "(không có)";
+    }
+  </script>
+</body>
+</html>

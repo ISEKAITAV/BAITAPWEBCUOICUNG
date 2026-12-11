@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài K4 — Phân trang danh sách</title>
+  <link rel="stylesheet" href="common.css" />
+  <style>
+    .item-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0.65rem;
+    }
+
+    .item-list li {
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .item-tag {
+      font-size: 0.78rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      background-color: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .pagination {
+      margin-top: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+    }
+
+    .page-btn {
+      min-width: 40px;
+      height: 40px;
+      padding: 0 0.75rem;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .page-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .page-btn.active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .page-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+  <div class="ex-shell">
+    <div class="ex-topbar">
+      <a class="back-link" href="../bt39.html">&larr; Về trang chủ BT39</a>
+      <span class="student-pill">Trần Anh Vũ · 231A290117</span>
+    </div>
+
+    <main class="ex-card">
+      <span class="ex-badge hard">Khó · Bài K4</span>
+      <h1>Phân trang danh sách (50 mục)</h1>
+      <p class="ex-desc">
+        Hiển thị danh sách gồm 50 mục, chia mỗi trang 10 mục và tạo các nút phân trang (1, 2, 3, 4, 5) để chuyển trang linh hoạt.
+      </p>
+
+      <div id="page-summary" style="margin-bottom: 0.85rem; font-size: 0.92rem; color: var(--text-muted);"></div>
+      <ul id="item-list" class="item-list"></ul>
+      <div id="pagination" class="pagination" aria-label="Phân trang"></div>
+
+      <div class="ex-footer-nav">
+        <a class="back-link" href="t8.html">&larr; Bài trước: T8</a>
+        <a class="back-link" href="k5.html">Bài tiếp theo: K5 &rarr;</a>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const data = Array.from({ length: 50 }, (_, i) => `Mục ${i + 1}`);
+    const itemsPerPage = 10;
+    const totalPages = Math.ceil(data.length / itemsPerPage);
+    let currentPage = 1;
+
+    function displayPage(page) {
+      currentPage = Math.max(1, Math.min(totalPages, page));
+      const start = (currentPage - 1) * itemsPerPage;
+      const end = start + itemsPerPage;
+      const pageItems = data.slice(start, end);
+
+      const listEl = document.getElementById("item-list");
+      listEl.innerHTML = "";
+      pageItems.forEach((label, idx) => {
+        const li = document.createElement("li");
+        li.innerHTML = `<span>${label}</span><span class="item-tag">#${start + idx + 1}</span>`;
+        listEl.appendChild(li);
+      });
+
+      document.getElementById("page-summary").textContent =
+        `Đang hiển thị mục ${start + 1}–${Math.min(end, data.length)} trong tổng số ${data.length} mục (Trang ${currentPage}/${totalPages})`;
+
+      renderPagination();
+    }
+
+    function renderPagination() {
+      const container = document.getElementById("pagination");
+      container.innerHTML = "";
+
+      const prevBtn = document.createElement("button");
+      prevBtn.type = "button";
+      prevBtn.className = "page-btn";
+      prevBtn.textContent = "Trước";
+      prevBtn.disabled = currentPage === 1;
+      prevBtn.addEventListener("click", () => displayPage(currentPage - 1));
+      container.appendChild(prevBtn);
+
+      for (let p = 1; p <= totalPages; p++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `page-btn${p === currentPage ? " active" : ""}`;
+        btn.textContent = p;
+        btn.addEventListener("click", () => displayPage(p));
+        container.appendChild(btn);
+      }
+
+      const nextBtn = document.createElement("button");
+      nextBtn.type = "button";
+      nextBtn.className = "page-btn";
+      nextBtn.textContent = "Sau";
+      nextBtn.disabled = currentPage === totalPages;
+      nextBtn.addEventListener("click", () => displayPage(currentPage + 1));
+      container.appendChild(nextBtn);
+    }
+
+    displayPage(1);
+  </script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài K5 — Kéo thả (Drag and Drop)</title>
+  <link rel="stylesheet" href="common.css" />
+  <style>
+    .drag-arena {
+      position: relative;
+      height: 360px;
+      border-radius: 14px;
+      background-color: var(--surface-alt);
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 20px 20px;
+      border: 2px dashed #94a3b8;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    #draggable {
+      position: absolute;
+      left: 36px;
+      top: 36px;
+      width: 130px;
+      height: 110px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #0f766e, #2563eb);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0.75rem;
+      font-weight: 700;
+      cursor: grab;
+      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.35);
+      touch-action: none;
+    }
+
+    #draggable.dragging {
+      cursor: grabbing;
+      transform: scale(1.04);
+      box-shadow: 0 18px 34px -8px rgba(15, 23, 42, 0.45);
+    }
+  </style>
+</head>
+<body>
+  <div class="ex-shell">
+    <div class="ex-topbar">
+      <a class="back-link" href="../bt39.html">&larr; Về trang chủ BT39</a>
+      <span class="student-pill">Trần Anh Vũ · 231A290117</span>
+    </div>
+
+    <main class="ex-card">
+      <span class="ex-badge hard">Khó · Bài K5</span>
+      <h1>Kéo thả phần tử (Drag and Drop)</h1>
+      <p class="ex-desc">
+        Giữ chuột vào khối bên dưới và kéo thả đến vị trí mới trong khung bằng các sự kiện <code>mousedown</code>, <code>mousemove</code> và <code>mouseup</code>.
+      </p>
+
+      <div id="arena" class="drag-arena">
+        <div id="draggable">
+          <span>Kéo thả tôi</span>
+          <small style="font-weight: 500; opacity: 0.9;">(Giữ chuột &amp; kéo)</small>
+        </div>
+      </div>
+
+      <div class="result-box" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;">
+        <div>
+          <strong>Vị trí hiện tại:</strong>
+          <span id="coords">X = 36px, Y = 36px</span>
+        </div>
+        <button id="reset-pos" class="btn btn-secondary" type="button">Đặt lại vị trí</button>
+      </div>
+
+      <div class="ex-footer-nav">
+        <a class="back-link" href="k4.html">&larr; Bài trước: K4</a>
+        <a class="back-link" href="k6.html">Bài tiếp theo: K6 &rarr;</a>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const arena = document.getElementById("arena");
+    const box = document.getElementById("draggable");
+    const coordsEl = document.getElementById("coords");
+
+    let isDragging = false;
+    let offsetX = 0;
+    let offsetY = 0;
+
+    function updatePosition(clientX, clientY) {
+      const rect = arena.getBoundingClientRect();
+      const maxX = arena.clientWidth - box.offsetWidth;
+      const maxY = arena.clientHeight - box.offsetHeight;
+
+      let nextX = clientX - rect.left - offsetX;
+      let nextY = clientY - rect.top - offsetY;
+
+      nextX = Math.max(0, Math.min(maxX, nextX));
+      nextY = Math.max(0, Math.min(maxY, nextY));
+
+      box.style.left = `${Math.round(nextX)}px`;
+      box.style.top = `${Math.round(nextY)}px`;
+      coordsEl.textContent = `X = ${Math.round(nextX)}px, Y = ${Math.round(nextY)}px`;
+    }
+
+    box.addEventListener("mousedown", (e) => {
+      isDragging = true;
+      const boxRect = box.getBoundingClientRect();
+      offsetX = e.clientX - boxRect.left;
+      offsetY = e.clientY - boxRect.top;
+      box.classList.add("dragging");
+    });
+
+    window.addEventListener("mousemove", (e) => {
+      if (!isDragging) return;
+      updatePosition(e.clientX, e.clientY);
+    });
+
+    window.addEventListener("mouseup", () => {
+      if (!isDragging) return;
+      isDragging = false;
+      box.classList.remove("dragging");
+    });
+
+    box.addEventListener("touchstart", (e) => {
+      const touch = e.touches[0];
+      isDragging = true;
+      const boxRect = box.getBoundingClientRect();
+      offsetX = touch.clientX - boxRect.left;
+      offsetY = touch.clientY - boxRect.top;
+      box.classList.add("dragging");
+    }, { passive: true });
+
+    window.addEventListener("touchmove", (e) => {
+      if (!isDragging) return;
+      const touch = e.touches[0];
+      updatePosition(touch.clientX, touch.clientY);
+    }, { passive: true });
+
+    window.addEventListener("touchend", () => {
+      isDragging = false;
+      box.classList.remove("dragging");
+    });
+
+    document.getElementById("reset-pos").addEventListener("click", () => {
+      box.style.left = "36px";
+      box.style.top = "36px";
+      coordsEl.textContent = "X = 36px, Y = 36px";
+    });
+  </script>
+</body>
+</html>

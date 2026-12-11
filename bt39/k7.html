@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài K7 — Hiệu ứng Parallax Scrolling</title>
+  <link rel="stylesheet" href="common.css" />
+  <style>
+    .parallax-hero {
+      position: relative;
+      height: 360px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      text-align: center;
+    }
+
+    #parallax-bg {
+      position: absolute;
+      inset: -120px 0 0 0;
+      height: 620px;
+      background:
+        radial-gradient(circle at 20% 30%, rgba(20, 184, 166, 0.75), transparent 45%),
+        radial-gradient(circle at 80% 70%, rgba(59, 130, 246, 0.75), transparent 45%),
+        linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #0f766e 100%);
+      background-size: cover;
+      will-change: transform;
+      z-index: 0;
+    }
+
+    .parallax-grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 36px 36px;
+      z-index: 1;
+    }
+
+    .parallax-content {
+      position: relative;
+      z-index: 2;
+      padding: 1.5rem 2rem;
+      border-radius: 14px;
+      background-color: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(6px);
+      max-width: 520px;
+    }
+
+    .scroll-badge {
+      position: sticky;
+      top: 12px;
+      z-index: 10;
+      margin-top: 1rem;
+      display: inline-block;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      background-color: #0f172a;
+      color: #f8fafc;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+    }
+
+    .story-section {
+      margin-top: 1.25rem;
+      padding: 1.5rem;
+      border-radius: 12px;
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="ex-shell">
+    <div class="ex-topbar">
+      <a class="back-link" href="../bt39.html">&larr; Về trang chủ BT39</a>
+      <span class="student-pill">Trần Anh Vũ · 231A290117</span>
+    </div>
+
+    <main class="ex-card">
+      <span class="ex-badge hard">Khó · Bài K7</span>
+      <h1>Hiệu ứng Parallax Scrolling</h1>
+      <p class="ex-desc">
+        Cuộn trang xuống dưới để quan sát lớp nền <code>#parallax-bg</code> di chuyển chậm hơn tốc độ cuộn nội dung (tốc độ <code>0.5 &times; window.scrollY</code>).
+      </p>
+
+      <div class="parallax-hero">
+        <div id="parallax-bg">
+          <div class="parallax-grid-overlay"></div>
+        </div>
+        <div class="parallax-content">
+          <h2 style="margin: 0 0 0.4rem;">Hiệu ứng Thị sai (Parallax)</h2>
+          <p style="margin: 0; color: #e2e8f0;">
+            Nền di chuyển với tốc độ bằng một nửa tốc độ cuộn trang nhờ sự kiện <code>scroll</code> trong JavaScript.
+          </p>
+        </div>
+      </div>
+
+      <div class="scroll-badge">
+        Cuộn trang (scrollY): <span id="scroll-val">0px</span> · Nền dịch chuyển: <span id="bg-val">0px</span>
+      </div>
+
+      <section class="story-section">
+        <h3>Phần 1: Cơ chế hoạt động</h3>
+        <p>Khi người dùng cuộn trang, JavaScript đọc giá trị <code>window.scrollY</code> và áp dụng <code>transform: translateY(scrollY * 0.5)</code> lên lớp nền phía sau.</p>
+      </section>
+
+      <section class="story-section">
+        <h3>Phần 2: Tối ưu hiệu năng</h3>
+        <p>Sử dụng thuộc tính <code>transform</code> kết hợp <code>will-change: transform</code> giúp trình duyệt tận dụng GPU, tránh hiện tượng giật khung hình khi cuộn nhanh.</p>
+      </section>
+
+      <section class="story-section">
+        <h3>Phần 3: Ứng dụng thực tế</h3>
+        <p>Parallax thường dùng ở banner giới thiệu sản phẩm, trang landing page y tế, giáo dục hoặc portfolio để tạo chiều sâu thị giác.</p>
+      </section>
+
+      <section class="story-section">
+        <h3>Phần 4: Cuộn tiếp để kiểm tra độ mượt</h3>
+        <p>Bạn có thể kéo thanh cuộn lên xuống liên tục và theo dõi chỉ số <code>scrollY</code> cùng mức dịch chuyển của nền ở huy hiệu phía trên.</p>
+      </section>
+
+      <div class="ex-footer-nav">
+        <a class="back-link" href="k6.html">&larr; Bài trước: K6</a>
+        <a class="back-link" href="k8.html">Bài tiếp theo: K8 &rarr;</a>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const parallax = document.getElementById("parallax-bg");
+    const scrollValEl = document.getElementById("scroll-val");
+    const bgValEl = document.getElementById("bg-val");
+
+    window.addEventListener("scroll", function () {
+      const scrolled = window.scrollY;
+      const offset = Math.round(scrolled * 0.5);
+      parallax.style.transform = `translateY(${offset}px)`;
+      scrollValEl.textContent = `${Math.round(scrolled)}px`;
+      bgValEl.textContent = `${offset}px`;
+    });
+  </script>
+</body>
+</html>

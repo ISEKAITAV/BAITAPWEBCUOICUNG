@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài K6 — Xử lý sự kiện bàn phím</title>
+  <link rel="stylesheet" href="common.css" />
+  <style>
+    .key-arena {
+      position: relative;
+      height: 320px;
+      border-radius: 14px;
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+    }
+
+    #moving-box {
+      position: relative;
+      top: 120px;
+      width: 150px;
+      height: 70px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #0f766e);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      box-shadow: 0 10px 20px -8px rgba(37, 99, 235, 0.5);
+      transition: transform 0.1s ease-out;
+    }
+
+    .key-controls {
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="ex-shell">
+    <div class="ex-topbar">
+      <a class="back-link" href="../bt39.html">&larr; Về trang chủ BT39</a>
+      <span class="student-pill">Trần Anh Vũ · 231A290117</span>
+    </div>
+
+    <main class="ex-card">
+      <span class="ex-badge hard">Khó · Bài K6</span>
+      <h1>Xử lý sự kiện bàn phím (keydown)</h1>
+      <p class="ex-desc">
+        Lắng nghe sự kiện <code>keydown</code>. Nhấn phím mũi tên <strong>LÊN (&uarr;)</strong> để dịch chuyển khối lên trên, nhấn <strong>XUỐNG (&darr;)</strong> để dịch chuyển khối xuống dưới.
+      </p>
+
+      <div class="key-arena">
+        <div id="moving-box">Khối di chuyển</div>
+      </div>
+
+      <div class="key-controls">
+        <div class="result-box" style="margin-top: 0; flex: 1;">
+          <strong>Độ lệch dọc (Y):</strong> <span id="offset-y">0px</span> ·
+          <strong>Phím vừa bấm:</strong> <span id="last-key">(chưa bấm)</span>
+        </div>
+        <div style="display: flex; gap: 0.5rem;">
+          <button class="btn" type="button" onclick="moveBox(-15, 'Nút Lên')">Lên &uarr;</button>
+          <button class="btn" type="button" onclick="moveBox(15, 'Nút Xuống')">Xuống &darr;</button>
+          <button class="btn btn-secondary" type="button" onclick="resetBox()">Đặt lại</button>
+        </div>
+      </div>
+
+      <div class="ex-footer-nav">
+        <a class="back-link" href="k5.html">&larr; Bài trước: K5</a>
+        <a class="back-link" href="k7.html">Bài tiếp theo: K7 &rarr;</a>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    let y = 0;
+    const minY = -110;
+    const maxY = 115;
+    const box = document.getElementById("moving-box");
+    const offsetEl = document.getElementById("offset-y");
+    const lastKeyEl = document.getElementById("last-key");
+
+    function moveBox(delta, keyLabel) {
+      y = Math.max(minY, Math.min(maxY, y + delta));
+      box.style.transform = `translateY(${y}px)`;
+      offsetEl.textContent = `${y}px`;
+      if (keyLabel) lastKeyEl.textContent = keyLabel;
+    }
+
+    function resetBox() {
+      y = 0;
+      box.style.transform = "translateY(0px)";
+      offsetEl.textContent = "0px";
+      lastKeyEl.textContent = "Đặt lại";
+    }
+
+    window.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowUp") {
+        e.preventDefault();
+        moveBox(-15, "ArrowUp (Mũi tên lên)");
+      } else if (e.key === "ArrowDown") {
+        e.preventDefault();
+        moveBox(15, "ArrowDown (Mũi tên xuống)");
+      }
+    });
+  </script>
+</body>
+</html>

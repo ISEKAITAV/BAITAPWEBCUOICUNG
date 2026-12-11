@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài T7 — Tính tổng mảng</title>
+  <link rel="stylesheet" href="common.css" />
+  <style>
+    .array-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.75rem 0;
+    }
+
+    .chip {
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+  </style>
+</head>
+<body>
+  <div class="ex-shell">
+    <div class="ex-topbar">
+      <a class="back-link" href="../bt39.html">&larr; Về trang chủ BT39</a>
+      <span class="student-pill">Trần Anh Vũ · 231A290117</span>
+    </div>
+
+    <main class="ex-card">
+      <span class="ex-badge">Trung bình · Bài T7</span>
+      <h1>Tính tổng các phần tử trong mảng</h1>
+      <p class="ex-desc">
+        Khai báo mảng mặc định <code>[1, 5, 10, 2]</code> và tính tổng bằng <code>Array.prototype.reduce()</code>. Bạn cũng có thể nhập dãy số khác cách nhau bằng dấu phẩy để thử nghiệm.
+      </p>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="array-input">Danh sách số (cách nhau bởi dấu phẩy)</label>
+          <input id="array-input" type="text" value="1, 5, 10, 2" />
+        </div>
+        <button id="calc-btn" class="btn" type="button">Tính tổng</button>
+        <button id="default-btn" class="btn btn-secondary" type="button">Mảng mặc định</button>
+      </div>
+
+      <div class="result-box">
+        <div><strong>Mảng hiện tại:</strong></div>
+        <div id="array-chips" class="array-chips"></div>
+        <div><strong>Tổng các phần tử:</strong> <span id="sum-output" style="font-size: 1.35rem; font-weight: 800; color: var(--primary);">18</span></div>
+      </div>
+
+      <div class="ex-footer-nav">
+        <a class="back-link" href="t6.html">&larr; Bài trước: T6</a>
+        <a class="back-link" href="t8.html">Bài tiếp theo: T8 &rarr;</a>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const defaultNumbers = [1, 5, 10, 2];
+
+    function renderSum(numbers) {
+      const chipsEl = document.getElementById("array-chips");
+      const outputEl = document.getElementById("sum-output");
+      chipsEl.innerHTML = "";
+
+      if (numbers.length === 0) {
+        outputEl.textContent = "Không có số hợp lệ";
+        return;
+      }
+
+      numbers.forEach((num) => {
+        const span = document.createElement("span");
+        span.className = "chip";
+        span.textContent = num;
+        chipsEl.appendChild(span);
+      });
+
+      const sum = numbers.reduce((acc, current) => acc + current, 0);
+      outputEl.textContent = sum;
+    }
+
+    document.getElementById("calc-btn").addEventListener("click", () => {
+      const raw = document.getElementById("array-input").value;
+      const parsed = raw
+        .split(",")
+        .map((item) => item.trim())
+        .filter((item) => item !== "")
+        .map(Number)
+        .filter((n) => !Number.isNaN(n));
+      renderSum(parsed);
+    });
+
+    document.getElementById("default-btn").addEventListener("click", () => {
+      document.getElementById("array-input").value = defaultNumbers.join(", ");
+      renderSum(defaultNumbers);
+    });
+
+    renderSum(defaultNumbers);
+  </script>
+</body>
+</html>

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClinicCare — Hệ thống Đặt lịch Khám bệnh &amp; Tra cứu</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-wrap">
+        <div class="brand-mark" aria-hidden="true">+</div>
+        <div>
+          <h1 class="brand-title">ClinicCare</h1>
+          <p class="brand-sub">Hệ thống Quản lý Đặt lịch Khám bệnh &amp; Tra cứu</p>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="student-badge">
+          <span>SV: <strong>Trần Anh Vũ</strong></span>
+          <span class="sep">&middot;</span>
+          <code>231A290117</code>
+        </div>
+        <button type="button" id="admin-auth-btn" class="admin-auth-btn">
+          Đăng nhập Quản trị
+        </button>
+        <nav class="homework-links" aria-label="Liên kết bài tập 37, 38, 39">
+          <a href="./bt37.html">Bài tập 37</a>
+          <a href="./bt38.html">Bài tập 38</a>
+          <a href="./bt39.html">Bài tập 39</a>
+        </nav>
+      </div>
+    </div>
+
+    <nav class="portal-tabs container" aria-label="Chuyển đổi giao diện hệ thống">
+      <button type="button" class="tab-btn active" data-view="client-view">
+        1. Đặt lịch khám (Client Portal)
+      </button>
+      <button type="button" class="tab-btn" data-view="admin-view">
+        2. Tra cứu &amp; Quản lý (Admin Portal)
+        <span id="nav-count-badge" class="count-pill hidden">0</span>
+      </button>
+      <button type="button" class="tab-btn" data-view="insight-view">
+        3. Lịch Bác sĩ &amp; Thống kê
+      </button>
+    </nav>
+  </header>
+
+  <main class="container main-content">
+    <!-- GIAO DIỆN 1: CLIENT PORTAL -->
+    <section id="client-view" class="view-section active" aria-labelledby="client-heading">
+      <div class="client-layout">
+        <div class="hero-panel card">
+          <img
+            src="./images/clinic-hero.jpg"
+            alt="Minh họa phòng khám đa khoa ClinicCare"
+            class="hero-img"
+            width="960"
+            height="420"
+          />
+          <div class="hero-info">
+            <span class="tag-pill">Đặt lịch trực tuyến 24/7</span>
+            <h2 id="client-heading">Chăm sóc sức khỏe chủ động cùng ClinicCare</h2>
+            <p>
+              Điền đầy đủ thông tin bên cạnh để nhận mã lịch hẹn tự động ngay lập tức. Hệ thống hỗ trợ 4 chuyên khoa trọng điểm với hai khung giờ linh hoạt mỗi ngày.
+            </p>
+            <ul class="feature-list">
+              <li><strong>4 Chuyên khoa:</strong> Nội, Ngoại, Nhi, Răng Hàm Mặt</li>
+              <li><strong>Khung giờ sáng:</strong> 08:00 - 11:30</li>
+              <li><strong>Khung giờ chiều:</strong> 13:30 - 17:00</li>
+              <li><strong>Tra cứu nhanh:</strong> Dùng Mã lịch hẹn hoặc SĐT tại Giao diện 2</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="form-panel card">
+          <div class="panel-head">
+            <h3>Phiếu đăng ký lịch khám bệnh</h3>
+            <p>Các trường có dấu <span class="req">*</span> là bắt buộc.</p>
+          </div>
+
+          <form id="booking-form" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="patient-name">Họ tên bệnh nhân <span class="req">*</span></label>
+                <input
+                  id="patient-name"
+                  name="patientName"
+                  type="text"
+                  placeholder="Ví dụ: Nguyễn Văn An"
+                  required
+                />
+                <small class="error-msg" data-error-for="patient-name"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="patient-phone">Số điện thoại <span class="req">*</span></label>
+                <input
+                  id="patient-phone"
+                  name="patientPhone"
+                  type="tel"
+                  inputmode="numeric"
+                  maxlength="10"
+                  placeholder="Ví dụ: 0901234567"
+                  required
+                />
+                <small class="hint-msg">10 chữ số, bắt đầu bằng số 0 (đầu số VN)</small>
+                <small class="error-msg" data-error-for="patient-phone"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="patient-email">Email <span class="req">*</span></label>
+                <input
+                  id="patient-email"
+                  name="patientEmail"
+                  type="email"
+                  placeholder="example@email.com"
+                  required
+                />
+                <small class="error-msg" data-error-for="patient-email"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="department">Khoa khám <span class="req">*</span></label>
+                <select id="department" name="department" required>
+                  <option value="">-- Chọn chuyên khoa --</option>
+                  <option value="Nội">Khoa Nội</option>
+                  <option value="Ngoại">Khoa Ngoại</option>
+                  <option value="Nhi">Khoa Nhi</option>
+                  <option value="Răng Hàm Mặt">Khoa Răng Hàm Mặt</option>
+                </select>
+                <small class="error-msg" data-error-for="department"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="visit-date">Ngày khám <span class="req">*</span></label>
+                <input id="visit-date" name="visitDate" type="date" required />
+                <small class="error-msg" data-error-for="visit-date"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="time-slot">Khung giờ khám <span class="req">*</span></label>
+                <select id="time-slot" name="timeSlot" required>
+                  <option value="">-- Chọn khung giờ --</option>
+                  <option value="Sáng: 08:00 - 11:30">Sáng: 08:00 - 11:30</option>
+                  <option value="Chiều: 13:30 - 17:00">Chiều: 13:30 - 17:00</option>
+                </select>
+                <small class="error-msg" data-error-for="time-slot"></small>
+              </div>
+
+              <div class="form-group full-span">
+                <label for="symptoms">Triệu chứng bệnh <span class="req">*</span></label>
+                <textarea
+                  id="symptoms"
+                  name="symptoms"
+                  rows="3"
+                  placeholder="Mô tả ngắn gọn triệu chứng, thời gian khởi phát..."
+                  required
+                ></textarea>
+                <small class="error-msg" data-error-for="symptoms"></small>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-lg">Đặt lịch</button>
+              <button type="reset" class="btn btn-outline" id="reset-form-btn">Làm mới</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- GIAO DIỆN 2: ADMIN / SEARCH PORTAL -->
+    <section id="admin-view" class="view-section" aria-labelledby="admin-heading">
+      <div class="card">
+        <div id="role-banner" class="role-banner"></div>
+
+        <div class="toolbar">
+          <div>
+            <h2 id="admin-heading" style="margin: 0;">Tra cứu &amp; Quản lý lịch hẹn</h2>
+            <p id="admin-subtitle" style="margin: 0.2rem 0 0; color: var(--text-muted); font-size: 0.92rem;">
+              Tra cứu theo Số điện thoại hoặc Mã lịch hẹn, cập nhật trạng thái và sắp xếp theo ngày khám.
+            </p>
+          </div>
+
+          <div class="toolbar-controls">
+            <div class="search-box">
+              <label for="search-input" class="sr-only">Tìm kiếm theo SĐT hoặc Mã lịch hẹn</label>
+              <input
+                id="search-input"
+                type="search"
+                placeholder="Nhập SĐT hoặc Mã lịch hẹn (VD: CC-4829...)"
+              />
+            </div>
+
+            <div class="sort-box">
+              <label for="sort-date" class="sr-only">Sắp xếp theo ngày khám</label>
+              <select id="sort-date">
+                <option value="asc">Ngày khám: Tăng dần</option>
+                <option value="desc">Ngày khám: Giảm dần</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="admin-table-wrap" class="table-wrap">
+          <table class="appointments-table">
+            <thead>
+              <tr>
+                <th>Mã lịch hẹn</th>
+                <th>Họ tên</th>
+                <th>Số điện thoại</th>
+                <th>Khoa</th>
+                <th>Ngày giờ khám</th>
+                <th>Trạng thái</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="appointments-tbody">
+              <!-- Render bởi JavaScript -->
+            </tbody>
+          </table>
+        </div>
+
+        <div id="empty-state" class="empty-state hidden">
+          <p id="empty-state-msg">Chưa có lịch hẹn nào phù hợp với điều kiện tìm kiếm.</p>
+          <div style="display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap;">
+            <button type="button" class="btn btn-primary" id="goto-booking-btn">Đặt lịch ngay</button>
+            <button type="button" class="btn btn-outline hidden" id="seed-empty-btn">Tạo dữ liệu mẫu</button>
+            <button type="button" class="btn btn-outline" id="empty-admin-login-btn">Đăng nhập Quản trị</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GIAO DIỆN 3: LỊCH BÁC SĨ & THỐNG KÊ (TỰ ĐỀ XUẤT) -->
+    <section id="insight-view" class="view-section" aria-labelledby="insight-heading">
+      <div class="insight-header card">
+        <div>
+          <span class="tag-pill">Giao diện 3 · Bổ sung mới</span>
+          <h2 id="insight-heading" style="margin: 0.45rem 0 0.25rem;">Lịch Bác sĩ &amp; Thống kê Hệ thống</h2>
+          <p style="margin: 0; color: var(--text-muted);">
+            Khách hàng có thể xem lịch trực bác sĩ để đặt lịch nhanh. Phần thống kê nội bộ &amp; quản trị dữ liệu yêu cầu đăng nhập quyền Quản trị.
+          </p>
+        </div>
+        <div id="insight-admin-actions" class="insight-actions hidden">
+          <button type="button" class="btn btn-primary" id="seed-data-btn">Nạp 4 lịch hẹn mẫu</button>
+          <button type="button" class="btn btn-danger-outline" id="clear-data-btn">Xóa toàn bộ dữ liệu</button>
+        </div>
+      </div>
+
+      <div id="insight-locked-box" class="card lock-notice">
+        <div>
+          <strong>Thống kê &amp; Quản trị dữ liệu đang được khóa</strong>
+          <p style="margin: 0.25rem 0 0; color: var(--text-muted); font-size: 0.92rem;">
+            Để bảo mật số liệu phòng khám, chỉ Quản trị viên mới xem được báo cáo KPI và nạp/xóa dữ liệu mẫu.
+          </p>
+        </div>
+        <button type="button" class="btn btn-primary" id="insight-login-btn">Đăng nhập Quản trị</button>
+      </div>
+
+      <div id="admin-analytics-section" class="hidden">
+        <div class="kpi-grid" id="kpi-grid">
+          <article class="kpi-card card">
+            <span class="kpi-label">Tổng số lịch hẹn</span>
+            <strong class="kpi-val" id="kpi-total">0</strong>
+          </article>
+          <article class="kpi-card card">
+            <span class="kpi-label">Chờ xác nhận</span>
+            <strong class="kpi-val kpi-pending" id="kpi-pending">0</strong>
+          </article>
+          <article class="kpi-card card">
+            <span class="kpi-label">Đã xác nhận</span>
+            <strong class="kpi-val kpi-confirmed" id="kpi-confirmed">0</strong>
+          </article>
+          <article class="kpi-card card">
+            <span class="kpi-label">Đã hủy</span>
+            <strong class="kpi-val kpi-cancelled" id="kpi-cancelled">0</strong>
+          </article>
+        </div>
+      </div>
+
+      <div class="insight-split">
+        <article id="dept-chart-card" class="card hidden">
+          <h3 style="margin-top: 0;">Phân bố lịch hẹn theo Chuyên khoa</h3>
+          <div id="dept-chart" class="dept-chart">
+            <!-- Render bằng JS -->
+          </div>
+        </article>
+
+        <article class="card" id="doctor-card" style="grid-column: 1 / -1;">
+          <h3 style="margin-top: 0;">Đội ngũ Bác sĩ trực &amp; Đặt lịch nhanh</h3>
+          <div class="doctor-list" id="doctor-list">
+            <!-- Render bằng JS -->
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>ClinicCare</strong> — Bài thi Kết thúc học phần Lập trình Web (Đề số 1)</span>
+      <span>Sinh viên: <strong>Trần Anh Vũ</strong> &middot; MSSV: <strong>231A290117</strong></span>
+    </div>
+  </footer>
+
+  <!-- MODAL TÙY CHỈNH (THAY THẾ HOÀN TOÀN alert/confirm) -->
+  <div id="custom-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-title">Thông báo</h3>
+        <button type="button" class="modal-close" id="modal-close-x" aria-label="Đóng hộp thoại">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-footer" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>

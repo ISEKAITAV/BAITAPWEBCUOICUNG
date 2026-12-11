@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài T5 — Đồng hồ đếm ngược</title>
+  <link rel="stylesheet" href="common.css" />
+  <style>
+    .timer-display {
+      text-align: center;
+      padding: 2rem 1rem;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #ffffff;
+      margin-bottom: 1.25rem;
+    }
+
+    .timer-value {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-value.done {
+      color: #fbbf24;
+    }
+
+    .timer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="ex-shell">
+    <div class="ex-topbar">
+      <a class="back-link" href="../bt39.html">&larr; Về trang chủ BT39</a>
+      <span class="student-pill">Trần Anh Vũ · 231A290117</span>
+    </div>
+
+    <main class="ex-card">
+      <span class="ex-badge">Trung bình · Bài T5</span>
+      <h1>Đồng hồ đếm ngược (10s &rarr; 0s)</h1>
+      <p class="ex-desc">
+        Đếm ngược thời gian từ 10 giây về 0 và hiển thị trực tiếp trên màn hình bằng <code>setInterval()</code> và <code>clearInterval()</code>.
+      </p>
+
+      <div class="timer-display">
+        <div id="timer" class="timer-value">10</div>
+        <p id="timer-note" style="margin: 0.5rem 0 0; color: #cbd5e1;">Nhấn "Bắt đầu" để đếm ngược từ 10 giây.</p>
+      </div>
+
+      <div class="timer-actions">
+        <button id="start-btn" class="btn" type="button">Bắt đầu đếm ngược</button>
+        <button id="reset-btn" class="btn btn-secondary" type="button">Đặt lại 10 giây</button>
+      </div>
+
+      <div class="ex-footer-nav">
+        <a class="back-link" href="t4.html">&larr; Bài trước: T4</a>
+        <a class="back-link" href="t6.html">Bài tiếp theo: T6 &rarr;</a>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    let seconds = 10;
+    let timerId = null;
+
+    const timerEl = document.getElementById("timer");
+    const noteEl = document.getElementById("timer-note");
+    const startBtn = document.getElementById("start-btn");
+    const resetBtn = document.getElementById("reset-btn");
+
+    function startCountdown() {
+      if (timerId !== null) return;
+      if (seconds <= 0) seconds = 10;
+
+      timerEl.classList.remove("done");
+      timerEl.textContent = seconds;
+      noteEl.textContent = "Đang đếm ngược...";
+      startBtn.disabled = true;
+
+      timerId = setInterval(() => {
+        seconds--;
+        if (seconds <= 0) {
+          clearInterval(timerId);
+          timerId = null;
+          timerEl.textContent = "HẾT GIỜ!";
+          timerEl.classList.add("done");
+          noteEl.textContent = "Đã hoàn thành bộ đếm 10 giây.";
+          startBtn.disabled = false;
+        } else {
+          timerEl.textContent = seconds;
+        }
+      }, 1000);
+    }
+
+    function resetCountdown() {
+      if (timerId !== null) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+      seconds = 10;
+      timerEl.classList.remove("done");
+      timerEl.textContent = "10";
+      noteEl.textContent = "Đã đặt lại. Nhấn \"Bắt đầu\" để chạy lại.";
+      startBtn.disabled = false;
+    }
+
+    startBtn.addEventListener("click", startCountdown);
+    resetBtn.addEventListener("click", resetCountdown);
+  </script>
+</body>
+</html>

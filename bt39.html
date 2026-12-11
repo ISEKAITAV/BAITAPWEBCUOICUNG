@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài tập 39 — Trần Anh Vũ (231A290117)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #0f766e;
+      --primary-hover: #0d9488;
+      --accent: #2563eb;
+      --radius: 16px;
+      --shadow: 0 10px 28px -10px rgba(15, 23, 42, 0.12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: min(1140px, 100% - 2rem);
+      margin-inline: auto;
+    }
+
+    .hub-header {
+      background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%);
+      color: #f8fafc;
+      padding: 2rem 0 1.5rem;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      background-color: rgba(20, 184, 166, 0.2);
+      border: 1px solid rgba(45, 212, 191, 0.45);
+      color: #99f6e4;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .hub-header h1 {
+      margin: 0.65rem 0 0.35rem;
+      font-size: clamp(1.5rem, 3vw, 2.15rem);
+      line-height: 1.2;
+    }
+
+    .hub-lead {
+      margin: 0;
+      color: #cbd5e1;
+      max-width: 62ch;
+      font-size: 0.95rem;
+    }
+
+    .student-card {
+      min-width: 260px;
+      padding: 1rem 1.25rem;
+      border-radius: 14px;
+      background-color: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .student-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.94rem;
+    }
+
+    .student-label { color: #cbd5e1; }
+    .code-id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #5eead4;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-bar {
+      margin-top: 1.35rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .nav-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #99f6e4;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .menu-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .menu-list a {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.42rem 0.85rem;
+      border-radius: 9px;
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .menu-list a:hover {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .menu-list a.home-exam {
+      background-color: #2563eb;
+      border-color: #3b82f6;
+    }
+
+    main {
+      flex: 1;
+      padding: 2rem 0 3rem;
+    }
+
+    .group-title {
+      margin: 0 0 1rem;
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.15rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .badge {
+      align-self: flex-start;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .badge-med { background-color: #ccfbf1; color: #0f766e; }
+    .badge-hard { background-color: #dbeafe; color: #1d4ed8; }
+
+    .card h3 { margin: 0; font-size: 1.1rem; }
+    .card p { margin: 0; color: var(--text-muted); font-size: 0.92rem; flex: 1; }
+
+    .btn-open {
+      margin-top: 0.4rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.55rem 0.95rem;
+      border-radius: 9px;
+      background-color: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .btn-open:hover { background-color: var(--primary-hover); }
+
+    footer {
+      background-color: #0f172a;
+      color: #cbd5e1;
+      padding: 1.2rem 0;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="hub-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <span class="tag">Bài tập 39 · Thực hành Tổng hợp</span>
+          <h1>Trang chủ Bài tập 39 (T4–T8 &amp; K4–K8)</h1>
+          <p class="hub-lead">
+            Tổng hợp 10 bài thực hành JavaScript từ phần Trung bình (T4–T8) đến Khó (K4–K8) theo yêu cầu môn Lập trình Web.
+          </p>
+        </div>
+
+        <aside class="student-card" aria-label="Thông tin sinh viên">
+          <div class="student-row">
+            <span class="student-label">Họ và tên</span>
+            <strong>Trần Anh Vũ</strong>
+          </div>
+          <div class="student-row">
+            <span class="student-label">Mã SV</span>
+            <strong class="code-id">231A290117</strong>
+          </div>
+        </aside>
+      </div>
+
+      <nav class="nav-bar" aria-label="Menu bài tập 39">
+        <div class="nav-label">Menu điều hướng kết quả</div>
+        <ul class="menu-list">
+          <li><a class="home-exam" href="./index.html">&larr; ClinicCare (Bài thi)</a></li>
+          <li><a href="./bt37.html">BT 37</a></li>
+          <li><a href="./bt38.html">BT 38</a></li>
+          <li><a href="./bt39/t4.html">T4 · Dark Mode</a></li>
+          <li><a href="./bt39/t5.html">T5 · Đếm ngược</a></li>
+          <li><a href="./bt39/t6.html">T6 · Chẵn/Lẻ</a></li>
+          <li><a href="./bt39/t7.html">T7 · Tổng mảng</a></li>
+          <li><a href="./bt39/t8.html">T8 · Cửu chương</a></li>
+          <li><a href="./bt39/k4.html">K4 · Phân trang</a></li>
+          <li><a href="./bt39/k5.html">K5 · Kéo thả</a></li>
+          <li><a href="./bt39/k6.html">K6 · Phím mũi tên</a></li>
+          <li><a href="./bt39/k7.html">K7 · Parallax</a></li>
+          <li><a href="./bt39/k8.html">K8 · Tính BMI</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2 class="group-title">Nhóm Trung Bình (T4 – T8)</h2>
+    <section class="grid">
+      <article class="card">
+        <span class="badge badge-med">Bài T4</span>
+        <h3>Chuyển đổi Dark Mode</h3>
+        <p>Sử dụng <code>classList.toggle()</code> để thêm/xóa lớp giao diện tối trên <code>&lt;body&gt;</code>.</p>
+        <a class="btn-open" href="./bt39/t4.html">Xem kết quả T4 &rarr;</a>
+      </article>
+
+      <article class="card">
+        <span class="badge badge-med">Bài T5</span>
+        <h3>Đồng hồ đếm ngược</h3>
+        <p>Đếm ngược từ 10 giây về 0 bằng <code>setInterval()</code> và dừng đúng lúc với <code>clearInterval()</code>.</p>
+        <a class="btn-open" href="./bt39/t5.html">Xem kết quả T5 &rarr;</a>
+      </article>
+
+      <article class="card">
+        <span class="badge badge-med">Bài T6</span>
+        <h3>Kiểm tra số chẵn/lẻ</h3>
+        <p>Nhập một số nguyên và hiển thị thông báo "Số chẵn" hoặc "Số lẻ" sau khi kiểm tra.</p>
+        <a class="btn-open" href="./bt39/t6.html">Xem kết quả T6 &rarr;</a>
+      </article>
+
+      <article class="card">
+        <span class="badge badge-med">Bài T7</span>
+        <h3>Tính tổng mảng</h3>
+        <p>Khai báo mảng <code>[1, 5, 10, 2]</code>, tính tổng các phần tử và hỗ trợ thử mảng tùy chọn.</p>
+        <a class="btn-open" href="./bt39/t7.html">Xem kết quả T7 &rarr;</a>
+      </article>
+
+      <article class="card">
+        <span class="badge badge-med">Bài T8</span>
+        <h3>Tạo bảng cửu chương</h3>
+        <p>Dùng vòng lặp tạo bảng cửu chương (mặc định số 7, tùy chọn 1–10) hiển thị trong <code>&lt;div&gt;</code>.</p>
+        <a class="btn-open" href="./bt39/t8.html">Xem kết quả T8 &rarr;</a>
+      </article>
+    </section>
+
+    <h2 class="group-title">Nhóm Khó (K4 – K8)</h2>
+    <section class="grid">
+      <article class="card">
+        <span class="badge badge-hard">Bài K4</span>
+        <h3>Phân trang danh sách</h3>
+        <p>Hiển thị 50 mục chia đều 10 mục/trang với các nút phân trang 1–5 và Trước/Sau.</p>
+        <a class="btn-open" href="./bt39/k4.html">Xem kết quả K4 &rarr;</a>
+      </article>
+
+      <article class="card">
+        <span class="badge badge-hard">Bài K5</span>
+        <h3>Kéo thả (Drag and Drop)</h3>
+        <p>Kéo thả phần tử <code>&lt;div&gt;</code> tự do trong khung bằng <code>mousedown</code>, <code>mousemove</code>, <code>mouseup</code>.</p>
+        <a class="btn-open" href="./bt39/k5.html">Xem kết quả K5 &rarr;</a>
+      </article>
+
+      <article class="card">
+        <span class="badge badge-hard">Bài K6</span>
+        <h3>Xử lý sự kiện bàn phím</h3>
+        <p>Lắng nghe <code>keydown</code> để dịch chuyển khối <code>&lt;div&gt;</code> lên/xuống theo phím mũi tên.</p>
+        <a class="btn-open" href="./bt39/k6.html">Xem kết quả K6 &rarr;</a>
+      </article>
+
+      <article class="card">
+        <span class="badge badge-hard">Bài K7</span>
+        <h3>Hiệu ứng Parallax Scrolling</h3>
+        <p>Thay đổi tốc độ cuộn của nền theo <code>window.scrollY</code> tạo hiệu ứng thị sai mượt mà.</p>
+        <a class="btn-open" href="./bt39/k7.html">Xem kết quả K7 &rarr;</a>
+      </article>
+
+      <article class="card">
+        <span class="badge badge-hard">Bài K8</span>
+        <h3>Tính chỉ số BMI và Phân loại</h3>
+        <p>Nhập cân nặng (kg) &amp; chiều cao (m), tính BMI và phân loại Thiếu cân / Bình thường / Thừa cân.</p>
+        <a class="btn-open" href="./bt39/k8.html">Xem kết quả K8 &rarr;</a>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Sinh viên thực hiện: <strong>Trần Anh Vũ</strong> · Mã SV: <strong>231A290117</strong>
+    </div>
+  </footer>
+</body>
+</html>

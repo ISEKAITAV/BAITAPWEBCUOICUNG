@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài K8 — Tính chỉ số BMI và phân loại</title>
+  <link rel="stylesheet" href="common.css" />
+  <style>
+    .bmi-value {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .bmi-badge {
+      display: inline-block;
+      margin-top: 0.35rem;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .bmi-under { background-color: #dbeafe; color: #1d4ed8; }
+    .bmi-normal { background-color: #dcfce7; color: #15803d; }
+    .bmi-over { background-color: #fef3c7; color: #b45309; }
+    .bmi-obese { background-color: #fee2e2; color: #b91c1c; }
+  </style>
+</head>
+<body>
+  <div class="ex-shell">
+    <div class="ex-topbar">
+      <a class="back-link" href="../bt39.html">&larr; Về trang chủ BT39</a>
+      <span class="student-pill">Trần Anh Vũ · 231A290117</span>
+    </div>
+
+    <main class="ex-card">
+      <span class="ex-badge hard">Khó · Bài K8</span>
+      <h1>Tính chỉ số BMI và Phân loại</h1>
+      <p class="ex-desc">
+        Nhập cân nặng (kg) và chiều cao (m) để tính chỉ số khối cơ thể <code>BMI = cân nặng / (chiều cao &times; chiều cao)</code> và phân loại tình trạng sức khỏe.
+      </p>
+
+      <form id="bmi-form" class="form-row">
+        <div class="field">
+          <label for="weight">Cân nặng (kg)</label>
+          <input id="weight" type="number" step="0.1" min="1" placeholder="Ví dụ: 65" required />
+        </div>
+        <div class="field">
+          <label for="height">Chiều cao (m)</label>
+          <input id="height" type="number" step="0.01" min="0.4" max="2.6" placeholder="Ví dụ: 1.72" required />
+        </div>
+        <button class="btn" type="submit">Tính BMI</button>
+      </form>
+
+      <div id="bmi-result" class="result-box">
+        <div>Nhập thông số rồi nhấn <strong>Tính BMI</strong> để xem kết quả.</div>
+      </div>
+
+      <div class="ex-footer-nav">
+        <a class="back-link" href="k7.html">&larr; Bài trước: K7</a>
+        <a class="back-link" href="../bt39.html">Hoàn thành &rarr; Về trang chủ BT39</a>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function calculateBMI(e) {
+      e.preventDefault();
+      const weight = parseFloat(document.getElementById("weight").value);
+      const height = parseFloat(document.getElementById("height").value);
+      const resultBox = document.getElementById("bmi-result");
+
+      if (Number.isNaN(weight) || Number.isNaN(height) || weight <= 0 || height <= 0) {
+        resultBox.innerHTML = '<span style="color: var(--danger); font-weight: 600;">Vui lòng nhập cân nặng và chiều cao hợp lệ (lớn hơn 0).</span>';
+        return;
+      }
+
+      const bmi = weight / (height * height);
+      let label = "";
+      let badgeClass = "";
+
+      if (bmi < 18.5) {
+        label = "Thiếu cân";
+        badgeClass = "bmi-under";
+      } else if (bmi < 25) {
+        label = "Bình thường";
+        badgeClass = "bmi-normal";
+      } else if (bmi < 30) {
+        label = "Thừa cân";
+        badgeClass = "bmi-over";
+      } else {
+        label = "Béo phì";
+        badgeClass = "bmi-obese";
+      }
+
+      resultBox.innerHTML = `
+        <div>Chỉ số BMI của bạn là:</div>
+        <div class="bmi-value">${bmi.toFixed(2)}</div>
+        <span class="bmi-badge ${badgeClass}">Phân loại: ${label}</span>
+      `;
+    }
+
+    document.getElementById("bmi-form").addEventListener("submit", calculateBMI);
+  </script>
+</body>
+</html>
